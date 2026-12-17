@@ -1,0 +1,82 @@
+/* =====================================================================================
+   RTSMS Design Tokens v2 — "Quán quen, bấm nhanh"
+   Nguồn: Design_GiaoDien_KiemSoat_Lesson6a.md v2, Mục 1.2 & 1.3
+   Tailwind v4: mỗi biến --color-* sinh lớp tiện ích (bg-brand, text-ink, border-line...)
+   ===================================================================================== */
+@import "tailwindcss";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, "Segoe UI", Roboto, sans-serif;
+
+  /* Bề mặt sáng (Lễ tân, Chạy bàn, Thu ngân, Quản lý) */
+  --color-page: #f8fafc;
+  --color-surface: #ffffff;
+  --color-line: #e2e8f0;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+
+  /* Thương hiệu — hổ phách bia hơi (chỉ cho nút chính & tab đang chọn) */
+  --color-brand: #d97706;
+  --color-brand-hover: #b45309;
+  --color-brand-tint: #fffbeb;
+
+  /* Ngữ nghĩa */
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-info: #2563eb;
+
+  /* 5 trạng thái bàn — ô nền đặc (STATE_01) */
+  --color-tbl-trong-bg: #ffffff;
+  --color-tbl-trong-fg: #334155;
+  --color-tbl-trong-line: #cbd5e1;
+  --color-tbl-dadat-bg: #dbeafe;
+  --color-tbl-dadat-fg: #1e3a8a;
+  --color-tbl-cokhach-bg: #fde68a;
+  --color-tbl-cokhach-fg: #78350f;
+  --color-tbl-ctt-bg: #ddd6fe;
+  --color-tbl-ctt-fg: #4c1d95;
+  --color-tbl-chodon-bg: #fed7aa;
+  --color-tbl-chodon-fg: #7c2d12;
+
+  /* KDS — chế độ tối tương phản > 10:1 */
+  --color-kds-bg: #0f172a;
+  --color-kds-card: #1e293b;
+  --color-kds-ink: #f8fafc;
+  --color-kds-ok: #10b981;
+  --color-kds-warn: #f59e0b;
+  --color-kds-late: #ef4444;
+
+  --radius-tile: 0.75rem;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Số tiền, giờ, mã hóa đơn thẳng cột */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  /* Kích thước chạm tối thiểu 44×44px (NFR-USAB-02) */
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

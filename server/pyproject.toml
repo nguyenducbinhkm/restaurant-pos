@@ -1,0 +1,46 @@
+[project]
+name = "rtsms-server"
+version = "0.1.0"
+description = "RTSMS — Backend FastAPI (Hệ thống Phục vụ Bàn Nhà hàng Bia hơi)"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "sqlalchemy>=2.0.30",
+  "pymysql>=1.1",
+  "cryptography>=42",          # PyMySQL cần cho xác thực caching_sha2_password của MySQL 8
+  "alembic>=1.13",
+  "pyjwt>=2.8",
+  "bcrypt>=4.1",
+  "apscheduler>=3.10,<4",
+  "httpx>=0.27",
+  "structlog>=24.1",
+  "reportlab>=4.2",
+  "openpyxl>=3.1",
+  "python-multipart>=0.0.9",   # tải ảnh món lên Supabase Storage (multipart/form-data)
+]
+
+[project.optional-dependencies]
+printer = ["python-escpos>=3.1"]   # chỉ cần khi nối máy in nhiệt thật
+dev = ["pytest>=8.2", "ruff>=0.5"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B008", "UP046", "UP047"]   # chuỗi tiếng Việt dài; Depends(...) trong tham số mặc định là chuẩn FastAPI
