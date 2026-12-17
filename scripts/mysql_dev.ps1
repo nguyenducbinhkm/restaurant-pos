@@ -1,13 +1,24 @@
 ﻿<#
 .SYNOPSIS
-  Bật / tắt / xem trạng thái MySQL 8.4 dùng cho phát triển (bản ZIP tại E:\PTTKHT\tools\mysql).
+  Bật / tắt / xem trạng thái MySQL 8.4 bản ZIP (không cài dạng dịch vụ) dùng cho phát triển.
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File scripts\mysql_dev.ps1 start
   powershell -ExecutionPolicy Bypass -File scripts\mysql_dev.ps1 stop
   powershell -ExecutionPolicy Bypass -File scripts\mysql_dev.ps1 status
 #>
 param([ValidateSet('start','stop','status')][string]$Action = 'status',
-      [string]$ToolsDir = 'E:\PTTKHT\tools')
+      [string]$ToolsDir = '')
+
+# Thư mục chứa mysql\, my.ini, mysql-data\: -ToolsDir > MYSQL_TOOLS_DIR trong .env > thư mục 'tools' cạnh rtsms.
+# MySQL cài dạng dịch vụ Windows thì KHÔNG cần script này.
+if (-not $ToolsDir) {
+  $envFile = Join-Path (Split-Path -Parent $PSScriptRoot) '.env'
+  if (Test-Path $envFile) {
+    $line = Get-Content $envFile -Encoding UTF8 | Where-Object { $_ -match '^\s*MYSQL_TOOLS_DIR\s*=\s*\S' } | Select-Object -First 1
+    if ($line) { $ToolsDir = ($line -split '=', 2)[1].Trim() }
+  }
+  if (-not $ToolsDir) { $ToolsDir = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'tools' }
+}
 
 $mysqld = Join-Path $ToolsDir 'mysql\bin\mysqld.exe'
 $ini    = Join-Path $ToolsDir 'my.ini'
